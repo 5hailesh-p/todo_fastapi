@@ -1,9 +1,10 @@
-from pydentic import BaseModel, Field
+from pydantic import BaseModel, Field 
 
 class CreateUser(BaseModel):
-    username:str
-    email:str
-    password:str = Field(...,min_length=6,max_lenth= 12)
+    username: str
+    email: str
+    password: str = Field(..., min_length=6, max_length=72)
+
 
 class UserResponse(BaseModel):
     id:int
