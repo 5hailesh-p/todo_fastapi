@@ -10,6 +10,8 @@ const Todos = () => {
   const fetchTodos = async () => {
     try {
       const response = await Client.get("/todos");
+      console.log(response.data);
+      
       setTodos(response.data);
     } catch (err) {
       console.error(err);
@@ -18,7 +20,7 @@ const Todos = () => {
 
   const addTodo = async (todo) => {
     try {
-      await Client.post("/todos", todo);
+      await Client.post("/addtodos", todo);
       fetchTodos();
     } catch (err) {
       console.error(err);

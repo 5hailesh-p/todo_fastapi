@@ -10,16 +10,18 @@ const Register = () => {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
+  
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
     try {
-      const response = await Client.post("/signup", {
+      const response = await Client.post("/register", {
         username,
         email,
         password,
       });
+      console.log(response);
       localStorage.setItem("token", response.data.access_token);
       navigate("/todos"); // redirect to Todos page
     } catch (err) {

@@ -4,12 +4,19 @@ from schemas import UserResponse, TodoResponse, TodoCreate,CreateUser,LoginReque
 from models import User,Todos
 from utils import hash_password , verify_password
 from auth import create_access_token,get_current_user
-
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app =  FastAPI()
 
 # Base.metadata.create_all(bind= engine )
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],      
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 def get_db():
     db = SessionLocal()
@@ -60,7 +67,7 @@ def get_todos(user_id: int = Depends(get_current_user), db: SessionLocal = Depen
     todos = db.query(Todos).filter(Todos.user_id == user_id).all()
     return todos
 
-@app.post("/todos",response_model= TodoResponse)
+@app.post("/addtodos",response_model= TodoResponse)
 def create_todo(todo:TodoCreate, db: SessionLocal = Depends(get_db), current_user: User= Depends(get_current_user)):
     new_todo = Todos(
         title = todo.title,
