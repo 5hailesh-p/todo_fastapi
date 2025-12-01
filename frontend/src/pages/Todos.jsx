@@ -3,16 +3,38 @@ import { Container, Typography } from "@mui/material";
 import Client from "../api/Client";
 import TodoForm from "../compo/TodoForm";
 import TodoItems from "../compo/TodoItems";
+import { useNavigate } from "react-router-dom";
 
 const Todos = () => {
+  const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+
+  useEffect(() => {
+
+    console.log(token);
+    if (!token) {
+      navigate("/login")
+    }
+
+  }, [])
+
+
   const [todos, setTodos] = useState([]);
 
   const fetchTodos = async () => {
+
     try {
-      const response = await Client.get("/todos");
+      const response = await Client.get("/todos", {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       console.log(response.data);
-      
-      setTodos(response.data);
+      if (response.data) {
+        setTodos(response.data);
+      } else {
+        setTodos("no data")
+      }
     } catch (err) {
       console.error(err);
     }
@@ -20,7 +42,11 @@ const Todos = () => {
 
   const addTodo = async (todo) => {
     try {
-      await Client.post("/addtodos", todo);
+      await Client.post("/addtodos", todo, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       fetchTodos();
     } catch (err) {
       console.error(err);
@@ -29,7 +55,11 @@ const Todos = () => {
 
   const deleteTodo = async (id) => {
     try {
-      await Client.delete(`/todos/${id}`);
+      await Client.delete(`/todos/${id}`,{
+         headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       fetchTodos();
     } catch (err) {
       console.error(err);

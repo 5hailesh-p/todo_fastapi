@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { TextField, Button, Container, Typography, Box } from "@mui/material";
 import Client from "../api/Client";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Register = () => {
   const [username, setUsername] = useState("");
@@ -69,6 +69,7 @@ const Register = () => {
             Register
           </Button>
         </form>
+        <Link to="/login" > Login</Link>
       </Box>
     </Container>
   );

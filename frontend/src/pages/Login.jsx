@@ -1,13 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { TextField, Button, Container, Typography, Box } from "@mui/material";
 import Client from "../api/Client";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  
+  useEffect(()=>{
+    const user = localStorage.getItem("token");
+    if (user) {
+        console.log("logged in");
+        navigate("/todos");
+      }
+  })
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -15,8 +23,11 @@ const Login = () => {
 
     try {
       const response = await Client.post("/login", { email, password });
-      localStorage.setItem("token", response.data.access_token);
-      navigate("/todos"); // redirect to Todos page
+
+      
+        localStorage.setItem("token", response.data.access_token);
+        navigate("/todos"); // redirect to Todos page
+    
     } catch (err) {
       setError(err.response?.data?.detail || "Login failed");
     }
@@ -53,6 +64,8 @@ const Login = () => {
             Login
           </Button>
         </form>
+
+        <Link to="/register" > Register</Link>
       </Box>
     </Container>
   );
